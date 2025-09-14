@@ -2,11 +2,12 @@ import React from 'react';
 import { assets } from '../../assets/assets';
 import { Link, NavLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { setShowSearch } from '../../Redux/Slice';
+import { addToCart, selectCartCount, setShowSearch } from '../../Redux/Slice';
 
 const Navbar = () => {
     const dispatch = useDispatch();
     const showSearch = useSelector(state => state.shop.showSearch)
+    const cartCount = useSelector(selectCartCount)
     return (
         <>
             <header className="py-4">
@@ -60,7 +61,10 @@ const Navbar = () => {
                         <div className="inline-flex items-center gap-8">
                             <img onClick={() => dispatch(setShowSearch(!showSearch))} className="w-5 cursor-pointer" src={assets.search_icon} alt="Search" />
                             <img className="w-5 cursor-pointer" src={assets.profile_icon} alt="Profile" />
-                            <img className="w-5 cursor-pointer" src={assets.cart_icon} alt="Cart" />
+                            <div className='relative'>
+                                <img className="w-5 cursor-pointer" src={assets.cart_icon} alt="Cart" />
+                                <p className='bg-black absolute right-[-4px] content-center top-3 text-center text-white w-5 h-5 text-[12px] rounded-full'>{cartCount}</p>
+                            </div>
                         </div>
                     </div>
                 </div>

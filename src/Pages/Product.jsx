@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom'
 import { assets } from '../assets/assets';
 import ReletedProducts from './ReletedProducts';
+import { addToCart, selectCartCount } from '../Redux/Slice';
 
 const Product = () => {
+    const cartItems = useSelector(state => state.shop.cartItems)
+    const dispatch = useDispatch();
     const { productId } = useParams();
     const currency = useSelector(state => state.shop.currency)
     const products = useSelector(state => state.shop.products)
@@ -22,6 +25,9 @@ const Product = () => {
     useEffect(() => {
         fetchProductData();
     }, [products, productId])
+    useEffect(() => {
+        console.log(cartItems)
+    }, [cartItems])
     return (
         <>
             <div className="container mx-auto px-10 md:px-20">
@@ -54,7 +60,7 @@ const Product = () => {
                                     })
                                 }
                             </div>
-                            <button className='bg-black border-transparent transition-all ease-in-out hover:border hover:border-gray-200 hover:text-black hover:bg-transparent py-3 text-white cursor-pointer'>Add to cart</button>
+                            <button onClick={() => dispatch(addToCart(productData._id, size))} className='bg-black border-transparent transition-all ease-in-out hover:border hover:border-gray-200 hover:text-black hover:bg-transparent py-3 text-white cursor-pointer'>Add to cart</button>
                             <ul className='flex flex-col gap-1 mt-2 [&>li]:text-gray-700'>
                                 <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi, ex?</li>
                                 <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi, ex?</li>

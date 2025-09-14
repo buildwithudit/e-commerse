@@ -13,6 +13,7 @@ function App() {
       <Navbar />
       <Search />
       <Routes>
+        <Route path="/" element={<Home />}></Route>
         <Route path="/home" element={<Home />}></Route>
         <Route path="/product/:productId" element={<Product />} />
         <Route path="/collection" element={<Collection />}></Route>
